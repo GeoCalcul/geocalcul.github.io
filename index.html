@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoCalcul — Alireza Yaseri</title>
+<meta name="description" content="GeoCalcul — computational geomechanics research of Dr. Alireza Yaseri, Royal Military College of Canada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#12161a);--ink:light-dark(#15181b,#e9eef2);--mute:light-dark(#59626b,#9aa6b0);
+ --rule:light-dark(#dde2e6,#2a3238);--clay:light-dark(#b07a2a,#d19b48);--clay2:light-dark(#d9b77c,#8a6a35);
+ --silt:light-dark(#e9dcc1,#4a4234);--ice:light-dark(#3f8fb5,#6cb8db);--ice2:light-dark(#cfe6f1,#1f3a48);
+ --rock:light-dark(#8c8f91,#565c61);--sky:light-dark(#f3f7f9,#161c21)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px)}
+.brand{font:700 20px/1 Archivo,sans-serif;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand svg{width:26px;height:26px}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+nav a{text-decoration:none;color:var(--mute);padding:10px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.lang{border:1px solid var(--rule);background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;border-radius:8px;min-height:44px;min-width:56px;cursor:pointer}
+.lang:focus-visible,nav a:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+.hero{background:var(--sky);padding-bottom:0}
+.hero .wrap{display:grid;gap:clamp(16px,3vw,40px)}
+h1{font:700 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.lede{font-size:clamp(17px,1.6vw,19px);max-width:62ch;color:var(--mute);margin:14px 0 0}
+.who{margin-top:18px;font-size:15px}
+.who b{font-weight:600}
+.fig{position:relative;width:100%;aspect-ratio:1240/440;min-height:240px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{font-size:13px;color:var(--mute);padding:10px 0 18px}
+h2{font:700 clamp(26px,3vw,32px)/1.1 Archivo,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 22px;max-width:62ch}
+.log{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:8px 32px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.row h3{font:600 17px/1.3 Inter,sans-serif;margin:0;display:flex;gap:10px;align-items:flex-start}
+.row h3 i{flex:none;width:14px;height:14px;margin-top:4px;border-radius:3px;background:var(--c)}
+.row p{margin:0;max-width:70ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:13px;border:1px solid var(--rule);border-radius:99px;padding:2px 10px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vw,56px)}
+.contact{background:var(--ink);color:var(--bg)}
+.contact .sub{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.contact address{font-style:normal;line-height:1.7}
+footer{font-size:13px;color:var(--mute);padding:20px max(5vw,16px);border-top:1px solid var(--rule)}
+[data-l]{display:none}
+html[lang=en] [data-l=en],html[lang=fr] [data-l=fr]{display:revert}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}nav{order:3;width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pt{animation:none!important}}
+@keyframes slump{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
+.pt{animation:slump 6s cubic-bezier(.3,.1,.2,1) infinite alternate}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="brand" href="#top" aria-label="GeoCalcul home">
+  <svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="5" fill="var(--ink)"/><path d="M3 16 L10 9 L15 13 L23 6 L23 23 L3 23Z" fill="var(--clay)"/><path d="M3 19 L23 17 L23 23 L3 23Z" fill="var(--ice)"/></svg>
+  GeoCalcul</a>
+ <nav aria-label="Sections">
+  <a href="#research"><span data-l="en">Research</span><span data-l="fr">Recherche</span></a>
+  <a href="#teaching"><span data-l="en">Teaching</span><span data-l="fr">Enseignement</span></a>
+  <a href="#people"><span data-l="en">Affiliations</span><span data-l="fr">Affiliations</span></a>
+  <a href="#contact"><span data-l="en">Contact</span><span data-l="fr">Contact</span></a>
+ </nav>
+ <button class="lang" id="lang" type="button" aria-label="Switch language">FR</button>
+</div></header>
+
+<main id="top">
+<section class="band hero"><div class="wrap">
+ <div>
+  <h1><span data-l="en">Computing how the ground moves, freezes and fails</span><span data-l="fr">Calculer comment le sol se déforme, gèle et rompt</span></h1>
+  <p class="lede"><span data-l="en">GeoCalcul is the research home of Dr. Alireza Yaseri: numerical methods for large-deformation geohazards, critical state soil behaviour, and permafrost under a warming climate.</span><span data-l="fr">GeoCalcul présente les travaux de recherche de M. Alireza Yaseri, Ph. D. : méthodes numériques pour les géorisques en grandes déformations, comportement des sols à l'état critique et pergélisol dans un climat qui se réchauffe.</span></p>
+  <p class="who"><b>Alireza Yaseri, PhD</b> · <span data-l="en">Assistant Professor of Civil Engineering, Royal Military College of Canada · Adjunct Assistant Professor, Queen's University</span><span data-l="fr">Professeur adjoint, génie civil, Collège militaire royal du Canada · Professeur auxiliaire, Université Queen's</span></p>
+ </div>
+ <div>
+  <div class="fig"><svg id="section" viewBox="0 0 1240 440" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="figt">
+   <title id="figt">Cross-section of a slope over permafrost, with the toe of the slope breaking into material points, and a ground temperature profile.</title>
+  </svg></div>
+  <p class="cap"><span data-l="en">A thawing slope drawn as a soil profile: frozen ground below, the failing toe shown as the material points an MPM model tracks.</span><span data-l="fr">Un talus en dégel dessiné comme un profil de sol : le pergélisol en profondeur, le pied en rupture représenté par les points matériels suivis par un modèle MPM.</span></p>
+ </div>
+</div></section>
+
+<section class="band" id="research"><div class="wrap">
+ <h2><span data-l="en">Research</span><span data-l="fr">Recherche</span></h2>
+ <p class="sub"><span data-l="en">Four connected threads, from constitutive models to field-scale simulation.</span><span data-l="fr">Quatre axes liés, des lois de comportement à la simulation à l'échelle du terrain.</span></p>
+ <div class="log">
+  <div class="row" style="--c:var(--clay)"><h3><i></i><span data-l="en">Large-deformation geohazards</span><span data-l="fr">Géorisques en grandes déformations</span></h3>
+   <div><p><span data-l="en">Material Point Method (MPM) simulation of landslides, tailings runout and slope collapse, where soil flows far beyond what conventional finite elements can follow.</span><span data-l="fr">Simulation par la méthode des points matériels (MPM) des glissements de terrain, de l'écoulement des résidus miniers et de l'effondrement des talus, là où le sol s'écoule bien au-delà de ce que les éléments finis classiques peuvent suivre.</span></p>
+   <div class="tags"><span>MPM</span><span>GeoTaichi</span><span data-l="en">tailings runout</span><span data-l="fr">écoulement des résidus</span></div></div></div>
+  <div class="row" style="--c:var(--ice)"><h3><i></i><span data-l="en">Permafrost and ground thermal modelling</span><span data-l="fr">Pergélisol et modélisation thermique du sol</span></h3>
+   <div><p><span data-l="en">Efficient long-term ground temperature prediction with open-boundary finite elements, and machine-learning approaches to ground and permafrost temperatures.</span><span data-l="fr">Prédiction efficace à long terme de la température du sol par éléments finis à frontière ouverte, et approches par apprentissage automatique pour la température du sol et du pergélisol.</span></p>
+   <div class="tags"><span data-l="en">finite elements</span><span data-l="fr">éléments finis</span><span data-l="en">open boundaries</span><span data-l="fr">frontières ouvertes</span><span data-l="en">machine learning</span><span data-l="fr">apprentissage automatique</span></div></div></div>
+  <div class="row" style="--c:var(--ice2)"><h3><i></i><span data-l="en">Thaw slumps and permafrost degradation</span><span data-l="fr">Glissements régressifs de dégel</span></h3>
+   <div><p><span data-l="en">Coupled thermo-hydro-mechanical (THM) MPM to model freeze–thaw and the progressive failure of retrogressive thaw slumps.</span><span data-l="fr">MPM thermo-hydro-mécanique (THM) couplée pour modéliser le gel-dégel et la rupture progressive des glissements régressifs de dégel.</span></p>
+   <div class="tags"><span>THM</span><span>MPM</span><span data-l="en">freeze–thaw</span><span data-l="fr">gel-dégel</span></div></div></div>
+  <div class="row" style="--c:var(--rock)"><h3><i></i><span data-l="en">Constitutive modelling of soils</span><span data-l="fr">Lois de comportement des sols</span></h3>
+   <div><p><span data-l="en">Critical state soil mechanics (Modified Cam-Clay, Bauer-MCC) and hypoplastic models, including micropolar (Cosserat) extensions for strain localisation.</span><span data-l="fr">Mécanique des sols à l'état critique (Cam-Clay modifié, Bauer-MCC) et modèles hypoplastiques, y compris leurs extensions micropolaires (Cosserat) pour la localisation des déformations.</span></p>
+   <div class="tags"><span>MCC</span><span>Bauer-MCC</span><span data-l="en">hypoplasticity</span><span data-l="fr">hypoplasticité</span><span>Cosserat</span></div></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="teaching" style="background:var(--sky)"><div class="wrap cols">
+ <div>
+  <h2><span data-l="en">Teaching</span><span data-l="fr">Enseignement</span></h2>
+  <p class="sub"><span data-l="en">Undergraduate courses in both official languages, and graduate supervision in geotechnical and geothermal modelling.</span><span data-l="fr">Cours de premier cycle dans les deux langues officielles et direction d'étudiants aux cycles supérieurs en modélisation géotechnique et géothermique.</span></p>
+ </div>
+ <div class="log">
+  <div class="row"><h3>GCF235</h3><p><span data-l="en">Earth sciences for second-year civil engineering, taught in French.</span><span data-l="fr">Sciences de la Terre pour la deuxième année de génie civil.</span></p></div>
+  <div class="row"><h3><span data-l="en">Graduate students</span><span data-l="fr">Cycles supérieurs</span></h3><p><span data-l="en">MASc and PhD projects in MPM, permafrost and ground thermal modelling.</span><span data-l="fr">Projets de maîtrise et de doctorat en MPM, pergélisol et modélisation thermique du sol.</span></p></div>
+ </div>
+</div></section>
+
+<section class="band" id="people"><div class="wrap">
+ <h2><span data-l="en">Affiliations</span><span data-l="fr">Affiliations</span></h2>
+ <div class="log">
+  <div class="row"><h3><span data-l="en">Royal Military College of Canada</span><span data-l="fr">Collège militaire royal du Canada</span></h3><p><span data-l="en">Department of Civil Engineering, Kingston, Ontario</span><span data-l="fr">Département de génie civil, Kingston (Ontario)</span></p></div>
+  <div class="row"><h3><span data-l="en">Queen's University</span><span data-l="fr">Université Queen's</span></h3><p><span data-l="en">Adjunct Assistant Professor, Civil Engineering</span><span data-l="fr">Professeur auxiliaire, génie civil</span></p></div>
+  <div class="row"><h3>GeoEngineering Centre</h3><p><span data-l="en">Joint Queen's–RMC research centre for geotechnical and geoenvironmental engineering</span><span data-l="fr">Centre de recherche conjoint Queen's–CMR en génie géotechnique et géoenvironnemental</span></p></div>
+ </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap cols">
+ <div>
+  <h2><span data-l="en">Contact</span><span data-l="fr">Contact</span></h2>
+  <p class="sub"><span data-l="en">Prospective students and collaborators are welcome to get in touch.</span><span data-l="fr">Les futurs étudiants et collaborateurs sont invités à prendre contact.</span></p>
+ </div>
+ <address>
+  Dr. Alireza Yaseri<br>
+  <span data-l="en">Department of Civil Engineering<br>Royal Military College of Canada<br>Kingston, Ontario, Canada</span><span data-l="fr">Département de génie civil<br>Collège militaire royal du Canada<br>Kingston (Ontario) Canada</span>
+ </address>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 GeoCalcul · geocalcul.ca</div></footer>
+
+<script>
+{
+ const root=document.documentElement, btn=document.getElementById('lang');
+ const set=l=>{root.lang=l;btn.textContent=l==='en'?'FR':'EN';btn.setAttribute('aria-label',l==='en'?'Afficher en français':'Show in English');try{localStorage.setItem('gc-lang',l)}catch(e){}};
+ let start='en';try{start=localStorage.getItem('gc-lang')||(navigator.language||'').slice(0,2)==='fr'&&'fr'||'en'}catch(e){}
+ set(start==='fr'?'fr':'en');
+ btn.addEventListener('click',()=>set(root.lang==='en'?'fr':'en'));
+ const s=document.getElementById('section'), NS='http://www.w3.org/2000/svg';
+ const el=(t,a)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);s.appendChild(n);return n};
+ const surf=x=>x<380?120:x>820?300:120+180*(1-Math.cos(Math.PI*(x-380)/440))/2;
+ const pts=(f,off)=>{let d='';for(let x=0;x<=1240;x+=20)d+=(x?'L':'M')+x+' '+(f(x)+off).toFixed(1);return d};
+ const layers=[{off:0,fill:'var(--silt)'},{off:45,fill:'var(--clay2)'},{off:95,fill:'var(--ice2)'},{off:175,fill:'var(--rock)'}];
+ for(const L of layers) el('path',{d:pts(surf,L.off)+' L1240 440 L0 440Z',fill:L.fill});
+ el('path',{d:pts(surf,95),fill:'none',stroke:'var(--ice)','stroke-width':2.5,'stroke-dasharray':'8 6'});
+ for(let i=0;i<26;i++){const x=40+i*46,y=surf(x)+112+(i%3)*18;el('rect',{x,y,width:22,height:3,rx:1.5,fill:'var(--ice)',opacity:.7})}
+ el('path',{d:pts(surf,0),fill:'none',stroke:'var(--ink)','stroke-width':2});
+ for(let gx=0;gx<14;gx++)for(let gy=0;gy<5;gy++){
+  const x=560+gx*16,y0=surf(x)+6+gy*14; if(y0>surf(x)+90)continue;
+  const c=el('circle',{cx:x,cy:y0,r:4.2,fill:gy<2?'var(--clay)':'var(--clay2)',stroke:'var(--ink)','stroke-width':.6,class:'pt'});
+  const k=(gx+1)/14;
+  c.style.setProperty('--dx',(70*k+gy*4)+'px');c.style.setProperty('--dy',(48*k+gy*2)+'px');
+  c.style.animationDelay=(-(gx*0.08))+'s';
+ }
+ const bx=1060;
+ el('rect',{x:bx-9,y:surf(bx)-2,width:18,height:440-surf(bx),fill:'none',stroke:'var(--ink)','stroke-width':1.5});
+ let tp='';for(let d=0;d<=140;d+=10){const y=surf(bx)+d,t=bx+55-55*Math.exp(-d/40);tp+=(d?'L':'M')+(t+20).toFixed(1)+' '+y}
+ el('line',{x1:bx+80,y1:surf(bx),x2:bx+80,y2:440,stroke:'var(--mute)','stroke-width':1,'stroke-dasharray':'3 4'});
+ el('path',{d:tp,fill:'none',stroke:'var(--ice)','stroke-width':3,'stroke-linecap':'round'});
+ const lab=(x,y,txt)=>{const t=el('text',{x,y,'font-size':15,'font-family':'Inter,sans-serif',fill:'var(--ink)'});t.textContent=txt;return t};
+ const labels=[[40,surf(40)+30,'Active layer','Couche active'],[40,surf(40)+125,'Permafrost','Pergélisol'],[40,surf(40)+205,'Bedrock','Roc'],[bx+88,surf(bx)+20,'0 °C','0 °C']];
+ const drawLabels=()=>{s.querySelectorAll('text.l').forEach(n=>n.remove());for(const [x,y,en,fr] of labels){lab(x,y,root.lang==='fr'?fr:en).classList.add('l')}};
+ drawLabels(); btn.addEventListener('click',drawLabels);
+}
+</script>
+</body>
+</html>
