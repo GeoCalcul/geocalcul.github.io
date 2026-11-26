@@ -58,6 +58,13 @@ html[lang=en] [data-l=en],html[lang=fr] [data-l=fr]{display:revert}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pt{animation:none!important}}
 @keyframes slump{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
 .pt{animation:slump 6s cubic-bezier(.3,.1,.2,1) infinite alternate}
+.pubs{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.pubs li{display:grid;grid-template-columns:minmax(0,64px) minmax(0,1fr);gap:4px 24px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.pubs .yr{font:600 15px/1.5 Inter,sans-serif;color:var(--mute)}
+.pubs .t{font-weight:600}
+.pubs .v{color:var(--mute);font-style:italic}
+.pubs a{color:var(--ice)}
+h3.grp{font:600 17px/1.3 Inter,sans-serif;margin:32px 0 10px}
 </style>
 </head>
 <body>
@@ -67,6 +74,7 @@ html[lang=en] [data-l=en],html[lang=fr] [data-l=fr]{display:revert}
   GeoCalcul</a>
  <nav aria-label="Sections">
   <a href="#research"><span data-l="en">Research</span><span data-l="fr">Recherche</span></a>
+  <a href="#publications"><span data-l="en">Publications</span><span data-l="fr">Publications</span></a>
   <a href="#teaching"><span data-l="en">Teaching</span><span data-l="fr">Enseignement</span></a>
   <a href="#people"><span data-l="en">Affiliations</span><span data-l="fr">Affiliations</span></a>
   <a href="#contact"><span data-l="en">Contact</span><span data-l="fr">Contact</span></a>
@@ -108,13 +116,42 @@ html[lang=en] [data-l=en],html[lang=fr] [data-l=fr]{display:revert}
  </div>
 </div></section>
 
-<section class="band" id="teaching" style="background:var(--sky)"><div class="wrap cols">
+<section class="band" id="publications" style="background:var(--sky)"><div class="wrap">
+ <h2><span data-l="en">Publications</span><span data-l="fr">Publications</span></h2>
+ <p class="sub"><span data-l="en">Peer-reviewed journal articles and conference contributions. Full list on <a href="https://scholar.google.com/citations?user=AsD2Ol0AAAAJ&amp;hl=en">Google Scholar</a>.</span><span data-l="fr">Articles de revues avec comité de lecture et contributions à des conférences. Liste complète sur <a href="https://scholar.google.com/citations?user=AsD2Ol0AAAAJ&amp;hl=en">Google Scholar</a>.</span></p>
+ <h3 class="grp"><span data-l="en">Journal articles</span><span data-l="fr">Articles de revues</span></h3>
+ <ol class="pubs">
+  <li><span class="yr">2026</span><span><b>A. Yaseri</b>. <span class="t">Efficient long-term ground thermal modelling using open-boundary finite elements</span>. <span class="v">Computers and Geotechnics, 198: 108305</span>. <a href="https://doi.org/10.1016/j.compgeo.2026.108305">doi:10.1016/j.compgeo.2026.108305</a></span></li>
+  <li><span class="yr">2024</span><span><b>A. Yaseri</b>. <span class="t">Discussion on “2.5D prediction of soil vibrations due to railway loads by the isogeometric analysis with scaled boundary” by Y.B. Yang and J. Li</span>. <span class="v">Engineering Analysis with Boundary Elements, 169(B): 106006</span>. <a href="https://doi.org/10.1016/j.enganabound.2024.106006">doi:10.1016/j.enganabound.2024.106006</a></span></li>
+  <li><span class="yr">2022</span><span><b>A. Yaseri</b>, J.-M. Konrad. <span class="t">Shear strain dependent amplification function of earth dam–flexible canyon system by the hybrid FEM-SBFEM technique</span>. <span class="v">International Journal for Numerical and Analytical Methods in Geomechanics, 46(6): 1029–1045</span>. <a href="https://doi.org/10.1002/nag.3333">doi:10.1002/nag.3333</a></span></li>
+  <li><span class="yr">2021</span><span><b>A. Yaseri</b>, J.-M. Konrad. <span class="t">Computation of amplification functions of earth dam–flexible canyon systems by the hybrid FEM-SBFEM technique</span>. <span class="v">Earthquake Engineering and Structural Dynamics, 50(11): 2883–2896</span>. <a href="https://doi.org/10.1002/eqe.3477">doi:10.1002/eqe.3477</a></span></li>
+  <li><span class="yr">2020</span><span><b>A. Yaseri</b>, J.-M. Konrad. <span class="t">Estimation of natural periods of earth dam–flexible canyon systems with 3D coupled FEM-SBFEM</span>. <span class="v">Computers and Geotechnics, 123: 103546</span>. <a href="https://doi.org/10.1016/j.compgeo.2020.103546">doi:10.1016/j.compgeo.2020.103546</a></span></li>
+  <li><span class="yr">2018</span><span><b>A. Yaseri</b>, M.H. Bazyar, S. Javady. <span class="t">2.5D coupled FEM-SBFEM analysis of ground vibrations induced by train movement</span>. <span class="v">Soil Dynamics and Earthquake Engineering, 104: 307–318</span>. <a href="https://doi.org/10.1016/j.soildyn.2017.10.021">doi:10.1016/j.soildyn.2017.10.021</a></span></li>
+  <li><span class="yr">2014</span><span><b>A. Yaseri</b>, M.H. Bazyar, N. Hataf. <span class="t">3D coupled scaled boundary finite-element/finite-element analysis of ground vibrations induced by underground train movement</span>. <span class="v">Computers and Geotechnics, 60: 1–8</span>. <a href="https://doi.org/10.1016/j.compgeo.2014.03.013">doi:10.1016/j.compgeo.2014.03.013</a></span></li>
+ </ol>
+ <h3 class="grp"><span data-l="en">Conference papers and abstracts</span><span data-l="fr">Articles et résumés de conférences</span></h3>
+ <ol class="pubs">
+  <li><span class="yr">2025</span><span>N. Vlachopoulos, <b>A. Yaseri</b>, I. Farmakis. <span class="t">Integration of LiDAR, DOS, ML and AI technology to characterize rock masses</span>. <span class="v">23rd Canadian Rock Mechanics Symposium, Montréal</span>.</span></li>
+  <li><span class="yr">2024</span><span>G. Siemens, <b>A. Yaseri</b>, A. Alavi. <span class="t">Effect of increasing groundwater velocity on the efficacy of thermoprobes for pile foundations</span>. <span class="v">Arctic Change 2024, Ottawa</span>.</span></li>
+  <li><span class="yr">2024</span><span>G. Siemens, R. Beddoe, R. Starycki, <b>A. Yaseri</b>. <span class="t">Long-term thermal models of deep permafrost profiles of the Canadian Arctic</span>. <span class="v">ArcticNet Arctic Change 2024, Ottawa</span>.</span></li>
+  <li><span class="yr">2024</span><span>R. Cameron, <b>A. Yaseri</b>, R. Starycki, R. Beddoe, G. Siemens. <span class="t">Calibration of thermal models for deep permafrost profiles across the Canadian Arctic</span>. <span class="v">GeoMontréal 2024, 77th Canadian Geotechnical Conference</span>.</span></li>
+  <li><span class="yr">2024</span><span>S.K. Razavi, S. Yniesta, <b>A. Yaseri</b>, K. Nikoonejad. <span class="t">Comparison between NorSand Cambridge type and SaniSand type models in simulating sand behavior under monotonic loading</span>. <span class="v">GeoMontréal 2024, 77th Canadian Geotechnical Conference</span>.</span></li>
+  <li><span class="yr">2024</span><span>R. Cameron, <b>A. Yaseri</b>, R. Starycki, R. Beddoe, G. Siemens. <span class="t">Thermal modelling of deep permafrost profiles spanning the Canadian Arctic</span>. <span class="v">12th International Conference on Permafrost (ICOP 2024), Whitehorse</span>.</span></li>
+ </ol>
+</div></section>
+
+<section class="band" id="teaching"><div class="wrap cols">
  <div>
   <h2><span data-l="en">Teaching</span><span data-l="fr">Enseignement</span></h2>
   <p class="sub"><span data-l="en">Undergraduate courses in both official languages, and graduate supervision in geotechnical and geothermal modelling.</span><span data-l="fr">Cours de premier cycle dans les deux langues officielles et direction d'étudiants aux cycles supérieurs en modélisation géotechnique et géothermique.</span></p>
  </div>
  <div class="log">
-  <div class="row"><h3>GCF235</h3><p><span data-l="en">Earth sciences for second-year civil engineering, taught in French.</span><span data-l="fr">Sciences de la Terre pour la deuxième année de génie civil.</span></p></div>
+  <div class="row"><h3>CE541</h3><p><span data-l="en"><b>Advanced Topics in Civil Engineering: Advanced Numerical Modelling</b> — graduate, RMC</span><span data-l="fr"><b>Sujets avancés en génie civil : modélisation numérique avancée</b> — cycles supérieurs, CMR</span></p></div>
+  <div class="row"><h3>CEE530</h3><p><span data-l="en"><b>Advanced Numerical Models for Engineering</b> — graduate course developed, Queen’s University (FEM for solids, porous-media flow, heat transfer and coupled problems)</span><span data-l="fr"><b>Modèles numériques avancés pour l’ingénierie</b> — cours de cycles supérieurs conçu, Université Queen’s (MEF pour solides, écoulement en milieux poreux, transfert de chaleur et problèmes couplés)</span></p></div>
+  <div class="row"><h3>CEE355</h3><p><span data-l="en"><b>Soil Mechanics</b> — undergraduate, RMC</span><span data-l="fr"><b>Mécanique des sols</b> — premier cycle, CMR</span></p></div>
+  <div class="row"><h3>CEE303</h3><p><span data-l="en"><b>Strength of Materials</b> — undergraduate, RMC</span><span data-l="fr"><b>Résistance des matériaux</b> — premier cycle, CMR</span></p></div>
+  <div class="row"><h3>GCF235</h3><p><span data-l="en"><b>Introduction aux sciences de la terre</b> — undergraduate, taught in French, RMC</span><span data-l="fr"><b>Introduction aux sciences de la terre</b> — premier cycle, CMR</span></p></div>
+  <div class="row"><h3>GCF389</h3><p><span data-l="en"><b>Conception des routes (road design)</b> — undergraduate, taught in French, RMC</span><span data-l="fr"><b>Conception des routes</b> — premier cycle, CMR</span></p></div>
   <div class="row"><h3><span data-l="en">Graduate students</span><span data-l="fr">Cycles supérieurs</span></h3><p><span data-l="en">MASc and PhD projects in MPM, permafrost and ground thermal modelling.</span><span data-l="fr">Projets de maîtrise et de doctorat en MPM, pergélisol et modélisation thermique du sol.</span></p></div>
  </div>
 </div></section>
