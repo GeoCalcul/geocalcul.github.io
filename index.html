@@ -68,6 +68,12 @@ h3.grp{font:600 17px/1.3 Inter,sans-serif;margin:32px 0 10px}
 .fig2{position:relative;width:100%;max-width:720px;aspect-ratio:720/250;margin-top:16px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--sky)}
 .fig2 svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .row .cap{padding:8px 0 0;max-width:720px}
+.feat{display:grid;gap:4px;margin-top:22px;max-width:640px;padding:16px 20px;border:1px solid var(--ice);border-left:6px solid var(--ice);border-radius:10px;background:var(--bg);text-decoration:none}
+.feat:hover,.feat:focus-visible{background:var(--ice2);outline:none}
+.feat .k{font-size:13px;font-weight:600;color:var(--ice);text-transform:uppercase;letter-spacing:.04em}
+.feat b{font:600 18px/1.3 Inter,sans-serif}
+.feat>span:not(.k):not(.go){color:var(--mute);font-size:15px}
+.feat .go{color:var(--ice);font-weight:600;margin-top:4px}
 </style>
 </head>
 <body>
@@ -77,6 +83,7 @@ h3.grp{font:600 17px/1.3 Inter,sans-serif;margin:32px 0 10px}
   GeoCalcul</a>
  <nav aria-label="Sections">
   <a href="#research"><span data-l="en">Research</span><span data-l="fr">Recherche</span></a>
+  <a href="projects/yukon-permafrost.html" style="color:var(--ice);font-weight:600"><span data-l="en">Sample project</span><span data-l="fr">Exemple de projet</span></a>
   <a href="#publications"><span data-l="en">Publications</span><span data-l="fr">Publications</span></a>
   <a href="#teaching"><span data-l="en">Teaching</span><span data-l="fr">Enseignement</span></a>
   <a href="#people"><span data-l="en">Affiliations</span><span data-l="fr">Affiliations</span></a>
@@ -91,6 +98,7 @@ h3.grp{font:600 17px/1.3 Inter,sans-serif;margin:32px 0 10px}
   <h1><span data-l="en">Computing how the ground moves, freezes and fails</span><span data-l="fr">Calculer comment le sol se déforme, gèle et rompt</span></h1>
   <p class="lede"><span data-l="en">GeoCalcul is the research home of Dr. Alireza Yaseri: numerical methods for large-deformation geohazards, critical state soil behaviour, and permafrost under a warming climate.</span><span data-l="fr">GeoCalcul présente les travaux de recherche de M. Alireza Yaseri, Ph. D. : méthodes numériques pour les géorisques en grandes déformations, comportement des sols à l'état critique et pergélisol dans un climat qui se réchauffe.</span></p>
   <p class="who"><b>Alireza Yaseri, PhD, P.Eng.</b> · <span data-l="en">Assistant Professor of Civil Engineering, Royal Military College of Canada · Adjunct Assistant Professor, Queen's University</span><span data-l="fr">Professeur adjoint, génie civil, Collège militaire royal du Canada · Professeur auxiliaire, Université Queen's</span></p>
+  <a class="feat" href="projects/yukon-permafrost.html"><span class="k"><span data-l="en">New · Sample project</span><span data-l="fr">Nouveau · Exemple de projet</span></span><b><span data-l="en">Ground temperature at a Yukon permafrost site</span><span data-l="fr">Température du sol sur un site de pergélisol au Yukon</span></b><span><span data-l="en">Interactive results for one borehole: physics model, physics-informed LSTM and data-only LSTM against measured ground temperatures.</span><span data-l="fr">Résultats interactifs pour un forage : modèle physique, LSTM informé par la physique et LSTM fondé sur les données seules, comparés aux températures mesurées (page en anglais).</span></span><span class="go"><span data-l="en">Explore the project &rarr;</span><span data-l="fr">Voir le projet &rarr;</span></span></a>
  </div>
  <div>
   <div class="fig"><svg id="section" viewBox="0 0 1240 440" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="figt">
